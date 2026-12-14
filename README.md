@@ -30,6 +30,15 @@
 
 注意：全量版和合并版不要同时挂在同一条订阅上，二选一。
 
+### 全量替换版·保留机场 DNS
+
+机场自带分流不好用、想整套换成咱的，但节点全是域名、靠机场私有加密 DNS 解析（换 DNS 会全节点连不上）时，用这个：分组和规则全部换成咱的（Muse 组默认走日本节点），DNS 保留机场自带的，流量/到期/官网等信息伪节点自动剔除出分组。
+
+- jsdelivr 镜像（推荐）：`https://cdn.jsdelivr.net/gh/qeadzcp/Perfect-Rules@main/Clash/FlClash-keepdns.js`
+- GitHub 原始地址：`https://raw.githubusercontent.com/qeadzcp/Perfect-Rules/refs/heads/main/Clash/FlClash-keepdns.js`
+
+三个版本（全量版 / 合并版 / 全量替换版）不要同时挂同一条订阅，三选一。
+
 ## Quantumult X（圈X）版
 
 在圈X里下载配置，地址二选一（推荐用 jsdelivr 的，GitHub 原始地址偶尔有缓存延迟，会下到旧版）：
