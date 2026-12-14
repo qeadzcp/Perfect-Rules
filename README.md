@@ -21,6 +21,15 @@
 
 规则文件在 `Clash/rules/` 目录，Muse 分组规则是 `Clash/rules/muse.yaml`。
 
+### 兼容合并版（给自带完整配置的机场用）
+
+有些机场订阅自带一整套规则和定制 DNS（比如节点全是域名、靠自家加密 DNS 解析的），套上面的全量版会把机场的配置整段覆盖、甚至解析不了节点域名。这种订阅改用兼容合并版：机场的 DNS / 分组 / 规则全部保留，只在最前面注入 Muse 分组（默认走日本节点自动测速，可手动切美国）和 muse 规则集。
+
+- jsdelivr 镜像（推荐）：`https://cdn.jsdelivr.net/gh/qeadzcp/Perfect-Rules@main/Clash/FlClash-merge-muse.js`
+- GitHub 原始地址：`https://raw.githubusercontent.com/qeadzcp/Perfect-Rules/refs/heads/main/Clash/FlClash-merge-muse.js`
+
+注意：全量版和合并版不要同时挂在同一条订阅上，二选一。
+
 ## Quantumult X（圈X）版
 
 在圈X里下载配置，地址二选一（推荐用 jsdelivr 的，GitHub 原始地址偶尔有缓存延迟，会下到旧版）：
