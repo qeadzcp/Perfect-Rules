@@ -12,32 +12,14 @@
 
 ## FlClash / Mihomo 版
 
-在 FlClash 里添加覆写脚本，地址二选一（内容相同，哪个快用哪个）：
-
-- GitHub 原始地址：`https://raw.githubusercontent.com/qeadzcp/Perfect-Rules/refs/heads/main/Clash/FlClash.js`
-- jsdelivr 镜像：`https://cdn.jsdelivr.net/gh/qeadzcp/Perfect-Rules@main/Clash/FlClash.js`
-
-使用方法：FlClash → 配置 → 覆写脚本，粘贴上面地址，应用到你的订阅配置即可。脚本会自动生成全部分组和规则，订阅更新后自动重新应用。
-
-规则文件在 `Clash/rules/` 目录，Muse 分组规则是 `Clash/rules/muse.yaml`。
-
-### 兼容合并版（给自带完整配置的机场用）
-
-有些机场订阅自带一整套规则和定制 DNS（比如节点全是域名、靠自家加密 DNS 解析的），套上面的全量版会把机场的配置整段覆盖、甚至解析不了节点域名。这种订阅改用兼容合并版：机场的 DNS / 分组 / 规则全部保留，只在最前面注入 Muse 分组（默认走日本节点自动测速，可手动切美国）和 muse 规则集。
-
-- jsdelivr 镜像（推荐）：`https://cdn.jsdelivr.net/gh/qeadzcp/Perfect-Rules@main/Clash/FlClash-merge-muse.js`
-- GitHub 原始地址：`https://raw.githubusercontent.com/qeadzcp/Perfect-Rules/refs/heads/main/Clash/FlClash-merge-muse.js`
-
-注意：全量版和合并版不要同时挂在同一条订阅上，二选一。
-
-### 全量替换版·保留机场 DNS
-
-机场自带分流不好用、想整套换成咱的，但节点全是域名、靠机场私有加密 DNS 解析（换 DNS 会全节点连不上）时，用这个：分组和规则全部换成咱的（Muse 组默认走日本节点），DNS 保留机场自带的，流量/到期/官网等信息伪节点自动剔除出分组。
+只有一个覆写脚本（全量替换版·保留机场 DNS）：分组和规则全部换成咱的（Muse 组默认走日本节点），DNS 保留机场自带的，流量/到期/官网等信息伪节点自动剔除出分组。地址二选一（内容相同，推荐 jsdelivr，GitHub 原始地址偶尔有缓存延迟）：
 
 - jsdelivr 镜像（推荐）：`https://cdn.jsdelivr.net/gh/qeadzcp/Perfect-Rules@main/Clash/FlClash-keepdns.js`
 - GitHub 原始地址：`https://raw.githubusercontent.com/qeadzcp/Perfect-Rules/refs/heads/main/Clash/FlClash-keepdns.js`
 
-三个版本（全量版 / 合并版 / 全量替换版）不要同时挂同一条订阅，三选一。
+使用方法：FlClash → 配置 → 覆写脚本，粘贴上面地址，应用到你的订阅配置即可。脚本会自动生成全部分组和规则，订阅更新后自动重新应用。
+
+规则文件在 `Clash/rules/` 目录，Muse 分组规则是 `Clash/rules/muse.yaml`。
 
 ## Quantumult X（圈X）版
 
