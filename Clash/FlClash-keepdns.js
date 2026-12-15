@@ -1688,6 +1688,8 @@ const main = (config) => {
     // Ads (was in repo but never wired in v1.0)
     // --------------------------------------------------------------
 
+    "DOMAIN-SUFFIX,jsdelivr.net,一键代理",
+
     "RULE-SET,Ads,广告拦截",
 
 
