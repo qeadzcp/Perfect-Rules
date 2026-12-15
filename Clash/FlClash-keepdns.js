@@ -1,9 +1,12 @@
 const main = (config) => {
 
   // ================================================================
-  // FlClash / Mihomo Perfect-Rules 全量替换版·保留机场DNS v1.1 (2026-12-15)
+  // FlClash / Mihomo Perfect-Rules 全量替换版·保留机场DNS v1.2 (2026-12-15)
+  // v1.2: 「一键代理」改名「兜底代理」, 默认成员改为新增的「自动兜底代理」
+  //   (fallback 故障切换: 按香港→台湾→日本→新加坡…顺序用第一个健康的
+  //   地区组, 挂了自动切下一个; 也可在兜底代理组里手动固定某个地区)。
   // v1.1: jsdelivr 等 CDN 白名单排广告拦截前 (修电视 TizenTube 脚本加载失败);
-  //   规则集下载走一键代理; find-process-mode 改 strict 省电;
+  //   规则集下载走兜底代理; find-process-mode 改 strict 省电;
   //   地区组测速间隔 600s/容差 150ms, 看视频少中途换节点。仓库只留此一个脚本。
   // 基于 FlClash.js v2.9, 区别只有三处:
   //   1. 分流分组/规则全部换成咱的, 但 DNS 保留机场自带的 (节点全是
@@ -402,7 +405,7 @@ const main = (config) => {
 
   const groupIcons = {
 
-    "一键代理": "Proxy.png",
+    "兜底代理": "Proxy.png",
 
     "国内直连": "China.png",
 
@@ -490,7 +493,9 @@ const main = (config) => {
 
   const managedGroups = {
 
-    "一键代理": true,
+    "兜底代理": true,
+
+    "自动兜底代理": true,
 
     "国内直连": true,
 
@@ -925,7 +930,7 @@ const main = (config) => {
 
 
   // 全量替换版: 机场的基础组 (🌐 代理 / 🔄 自动选择 等) 也不保留,
-  // 分组列表只留咱的, 免得两套混在一起。咱的「一键代理」就是兜底组。
+  // 分组列表只留咱的, 免得两套混在一起。咱的「兜底代理」就是兜底代理组。
   preservedGroups.length = 0;
 
 
@@ -1027,7 +1032,7 @@ const main = (config) => {
 
       "interval": 86400,
 
-      "proxy": "一键代理"
+      "proxy": "兜底代理"
 
     };
 
@@ -1471,22 +1476,48 @@ const main = (config) => {
   // 27. One-click Proxy
   // ================================================================
 
+  // 自动兜底代理: fallback 故障切换, 按地区顺序用第一个健康的地区组,
+  // 挂了自动切下一个。不用全节点测速选最快, 免得出口地区乱跳、
+  // IP 频繁变化导致网站掉登录/地区锁。
+  const autoFallbackGroup = {
+
+    "name": "自动兜底代理",
+
+    "type": "fallback",
+
+    "proxies": availableRegions.slice(),
+
+    "url": "https://www.gstatic.com/generate_204",
+
+    "interval": 300,
+
+    "timeout": 5000,
+
+    "lazy": true,
+
+    "max-failed-times": 3
+
+  };
+
+
   const mainSelector = {
 
-    "name": "一键代理",
+    "name": "兜底代理",
 
     "type": "select",
 
     "proxies":
-      availableRegions.concat([
-        "国内直连"
-      ])
+      ["自动兜底代理"]
+        .concat(availableRegions)
+        .concat([
+          "国内直连"
+        ])
 
   };
 
 
   const mainIcon =
-    getGroupIcon("一键代理");
+    getGroupIcon("兜底代理");
 
 
   if (mainIcon) {
@@ -1552,7 +1583,7 @@ const main = (config) => {
 
     "type": "select",
 
-    "proxies": ["REJECT", "DIRECT", "一键代理"],
+    "proxies": ["REJECT", "DIRECT", "兜底代理"],
 
     "icon": getGroupIcon("广告拦截")
 
@@ -1638,6 +1669,8 @@ const main = (config) => {
 
         domesticDirectGroup,
 
+        autoFallbackGroup,
+
         mainSelector
 
       ]);
@@ -1693,9 +1726,9 @@ const main = (config) => {
     // Ads (was in repo but never wired in v1.0)
     // --------------------------------------------------------------
 
-    "DOMAIN-SUFFIX,jsdelivr.net,一键代理",
+    "DOMAIN-SUFFIX,jsdelivr.net,兜底代理",
 
-    "DOMAIN-SUFFIX,githubusercontent.com,一键代理",
+    "DOMAIN-SUFFIX,githubusercontent.com,兜底代理",
 
     "DOMAIN-SUFFIX,gstatic.com,Google",
 
@@ -1825,7 +1858,7 @@ const main = (config) => {
     // Final
     // --------------------------------------------------------------
 
-    "MATCH,一键代理"
+    "MATCH,兜底代理"
 
   ];
 
