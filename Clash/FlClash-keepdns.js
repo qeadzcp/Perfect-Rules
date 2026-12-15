@@ -1,7 +1,10 @@
 const main = (config) => {
 
   // ================================================================
-  // FlClash / Mihomo Perfect-Rules 全量替换版·保留机场DNS v1.0 (2026-12-14)
+  // FlClash / Mihomo Perfect-Rules 全量替换版·保留机场DNS v1.1 (2026-12-15)
+  // v1.1: jsdelivr 等 CDN 白名单排广告拦截前 (修电视 TizenTube 脚本加载失败);
+  //   规则集下载走一键代理; find-process-mode 改 strict 省电;
+  //   地区组测速间隔 600s/容差 150ms, 看视频少中途换节点。仓库只留此一个脚本。
   // 基于 FlClash.js v2.9, 区别只有三处:
   //   1. 分流分组/规则全部换成咱的, 但 DNS 保留机场自带的 (节点全是
   //      域名、靠机场私有 DoH 解析的订阅, 换 DNS 会全节点连不上);
@@ -60,14 +63,14 @@ const main = (config) => {
 
   config["tcp-concurrent"] = true;
 
-  config["log-level"] = "error";
+  config["log-level"] = "warning";
 
   // Disable IPv6 to prevent IPv4 / IPv6 exit mismatch.
   config["ipv6"] = false;
 
   config["allow-lan"] = false;
 
-  config["find-process-mode"] = "always";
+  config["find-process-mode"] = "strict";
 
   config["keep-alive-interval"] = 30;
 
@@ -1022,7 +1025,9 @@ const main = (config) => {
 
       "path": "./rules/" + filename,
 
-      "interval": 86400
+      "interval": 86400,
+
+      "proxy": "一键代理"
 
     };
 
@@ -1396,11 +1401,11 @@ const main = (config) => {
       "url":
         "https://www.gstatic.com/generate_204",
 
-      "interval": 300,
+      "interval": 600,
 
       "timeout": 5000,
 
-      "tolerance": 50,
+      "tolerance": 150,
 
       "lazy": true,
 
@@ -1689,6 +1694,12 @@ const main = (config) => {
     // --------------------------------------------------------------
 
     "DOMAIN-SUFFIX,jsdelivr.net,一键代理",
+
+    "DOMAIN-SUFFIX,githubusercontent.com,一键代理",
+
+    "DOMAIN-SUFFIX,gstatic.com,Google",
+
+    "DOMAIN-SUFFIX,googleapis.com,Google",
 
     "RULE-SET,Ads,广告拦截",
 
