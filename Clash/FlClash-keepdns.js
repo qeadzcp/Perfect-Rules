@@ -1,7 +1,10 @@
 const main = (config) => {
 
   // ================================================================
-  // FlClash / Mihomo Perfect-Rules 全量替换版·保留机场DNS v1.2 (2026-12-15)
+  // FlClash / Mihomo Perfect-Rules 全量替换版·保留机场DNS v1.3 (2026-12-15)
+  // v1.3: 国内常用直连白名单 (字节/腾讯/阿里/百度/网易/B站/京东/拼多多/
+  //   美团/快手/华为小米/12306/gov.cn/主要银行等) 排广告拦截前强制直连,
+  //   修 snssdk/ttwebview 等国内域名不在 geosite cn 名单漏到兜底代理。
   // v1.2: 「一键代理」改名「兜底代理」, 默认成员改为新增的「自动兜底代理」
   //   (fallback 故障切换: 按香港→台湾→日本→新加坡…顺序用第一个健康的
   //   地区组, 挂了自动切下一个; 也可在兜底代理组里手动固定某个地区)。
@@ -1733,6 +1736,78 @@ const main = (config) => {
     "DOMAIN-SUFFIX,gstatic.com,Google",
 
     "DOMAIN-SUFFIX,googleapis.com,Google",
+
+
+    // --------------------------------------------------------------
+    // 国内常用直连白名单 (v1.3): 不在 geosite cn 名单里的国内服务
+    // 强制直连, 免得漏到兜底代理绕道国外 (如 snssdk/ttwebview)
+    // --------------------------------------------------------------
+
+    // 字节跳动 (抖音/头条/豆包)
+    "DOMAIN-SUFFIX,snssdk.com,国内直连",
+    "DOMAIN-SUFFIX,ttwebview.com,国内直连",
+    "DOMAIN-SUFFIX,zijieapi.com,国内直连",
+    "DOMAIN-SUFFIX,doubao.com,国内直连",
+    "DOMAIN-SUFFIX,douyin.com,国内直连",
+    "DOMAIN-SUFFIX,toutiao.com,国内直连",
+    "DOMAIN-SUFFIX,bytedance.com,国内直连",
+    "DOMAIN-SUFFIX,byteimg.com,国内直连",
+    "DOMAIN-SUFFIX,pstatp.com,国内直连",
+    "DOMAIN-SUFFIX,ixigua.com,国内直连",
+
+    // 腾讯 (微信/QQ)
+    "DOMAIN-SUFFIX,qq.com,国内直连",
+    "DOMAIN-SUFFIX,gtimg.com,国内直连",
+    "DOMAIN-SUFFIX,qpic.cn,国内直连",
+    "DOMAIN-SUFFIX,tencent.com,国内直连",
+
+    // 阿里 (淘宝/天猫/支付宝/阿里云盘)
+    "DOMAIN-SUFFIX,taobao.com,国内直连",
+    "DOMAIN-SUFFIX,tmall.com,国内直连",
+    "DOMAIN-SUFFIX,alicdn.com,国内直连",
+    "DOMAIN-SUFFIX,alipay.com,国内直连",
+    "DOMAIN-SUFFIX,aliyundrive.com,国内直连",
+
+    // 百度 / 网易 / B站
+    "DOMAIN-SUFFIX,baidu.com,国内直连",
+    "DOMAIN-SUFFIX,bdstatic.com,国内直连",
+    "DOMAIN-SUFFIX,163.com,国内直连",
+    "DOMAIN-SUFFIX,126.net,国内直连",
+    "DOMAIN-SUFFIX,bilibili.com,国内直连",
+    "DOMAIN-SUFFIX,hdslb.com,国内直连",
+    "DOMAIN-SUFFIX,biliapi.net,国内直连",
+
+    // 京东 / 拼多多 / 美团 / 饿了么 / 高德 / 快手
+    "DOMAIN-SUFFIX,jd.com,国内直连",
+    "DOMAIN-SUFFIX,360buyimg.com,国内直连",
+    "DOMAIN-SUFFIX,pinduoduo.com,国内直连",
+    "DOMAIN-SUFFIX,yangkeduo.com,国内直连",
+    "DOMAIN-SUFFIX,meituan.com,国内直连",
+    "DOMAIN-SUFFIX,dianping.com,国内直连",
+    "DOMAIN-SUFFIX,ele.me,国内直连",
+    "DOMAIN-SUFFIX,amap.com,国内直连",
+    "DOMAIN-SUFFIX,kuaishou.com,国内直连",
+    "DOMAIN-SUFFIX,gifshow.com,国内直连",
+
+    // 华为 / 小米 / 微博 / 知乎
+    "DOMAIN-SUFFIX,hicloud.com,国内直连",
+    "DOMAIN-SUFFIX,huawei.com,国内直连",
+    "DOMAIN-SUFFIX,mi.com,国内直连",
+    "DOMAIN-SUFFIX,xiaomi.com,国内直连",
+    "DOMAIN-SUFFIX,weibo.com,国内直连",
+    "DOMAIN-SUFFIX,sina.com.cn,国内直连",
+    "DOMAIN-SUFFIX,zhihu.com,国内直连",
+
+    // 政务 / 12306 / 主要银行
+    "DOMAIN-SUFFIX,gov.cn,国内直连",
+    "DOMAIN-SUFFIX,12306.cn,国内直连",
+    "DOMAIN-SUFFIX,icbc.com.cn,国内直连",
+    "DOMAIN-SUFFIX,ccb.com,国内直连",
+    "DOMAIN-SUFFIX,abchina.com,国内直连",
+    "DOMAIN-SUFFIX,bankcomm.com,国内直连",
+    "DOMAIN-SUFFIX,cmbchina.com,国内直连",
+    "DOMAIN-SUFFIX,psbc.com,国内直连",
+
 
     "RULE-SET,Ads,广告拦截",
 
